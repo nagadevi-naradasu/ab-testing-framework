@@ -1,0 +1,17 @@
+{
+  "alpha": 0.05,
+  "power": 0.80,
+  "metrics": {
+    "categorical": {
+      "name": "converted",
+      "baseline_conversion_rate": 0.10,
+      "minimum_detectable_effect": 0.02
+    },
+    "continuous": {
+      "name": "revenue",
+      "variant_column": "group",
+      "control_group_name": "control",
+      "treatment_group_name": "treatment"
+    }
+  }
+}

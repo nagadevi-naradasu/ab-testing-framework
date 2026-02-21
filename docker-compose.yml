@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  analysis:
+    build: .
+    container_name: ab_testing_framework
+    volumes:
+      - ./config:/app/config
+      - ./data:/app/data
+      - ./output:/app/output
+      - ./src:/app/src
+    env_file:
+      - .env
+    # The command to run your analysis.
+    command: ["python", "src/analysis.py"]

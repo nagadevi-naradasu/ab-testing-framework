@@ -1,0 +1,90 @@
+{
+  "framework": "A/B Testing Framework",
+  "analysis_date": "2026-02-21T09:38:55.283478",
+  "dataset": {
+    "total_rows": 10000,
+    "n_control": 5000,
+    "n_treatment": 5000
+  },
+  "power_analysis": {
+    "alpha": 0.05,
+    "target_power": 0.8,
+    "categorical": {
+      "baseline_conversion_rate": 0.1,
+      "treatment_conversion_rate": 0.12000000000000001,
+      "minimum_detectable_effect": 0.02,
+      "cohens_h": -0.063982,
+      "required_sample_size_per_group": 3835,
+      "required_total_sample_size": 7670
+    },
+    "continuous": {
+      "assumed_cohens_d": 0.2,
+      "required_sample_size_per_group": 394,
+      "required_total_sample_size": 788
+    }
+  },
+  "hypothesis_tests": {
+    "chi_square_test": {
+      "test": "Chi-Square Test of Independence",
+      "metric": "converted",
+      "null_hypothesis": "Conversion rate is equal in control and treatment groups.",
+      "alternative_hypothesis": "Conversion rate differs between control and treatment groups.",
+      "n_control": 5000,
+      "n_treatment": 5000,
+      "conversions_control": 479,
+      "conversions_treatment": 618,
+      "conversion_rate_control": 0.0958,
+      "conversion_rate_treatment": 0.1236,
+      "observed_lift": 0.0278,
+      "relative_lift_pct": 29.02,
+      "confidence_interval_lift_95pct": [
+        0.015562,
+        0.040038
+      ],
+      "chi2_statistic": 19.782747,
+      "p_value": 8.68e-06,
+      "degrees_of_freedom": 1,
+      "cohens_h": 0.089123,
+      "statistically_significant": true,
+      "alpha": 0.05,
+      "conclusion": "REJECT H0 \u2014 Statistically significant difference in conversion rates."
+    },
+    "t_test": {
+      "test": "Welch's Two-Sample T-Test",
+      "metric": "revenue",
+      "null_hypothesis": "Mean revenue is equal in control and treatment groups.",
+      "alternative_hypothesis": "Mean revenue differs between control and treatment groups.",
+      "levenes_test": {
+        "statistic": 37.942051,
+        "p_value": 0.0,
+        "equal_variances_assumed": false
+      },
+      "n_control": 5000,
+      "n_treatment": 5000,
+      "mean_control": 4.1748,
+      "mean_treatment": 7.0936,
+      "std_control": 19.6448,
+      "std_treatment": 27.1428,
+      "mean_difference": 2.9188,
+      "relative_lift_pct": 69.91,
+      "confidence_interval_diff_95pct": [
+        1.9899,
+        3.8476
+      ],
+      "t_statistic": -6.159712,
+      "p_value": 0.0,
+      "welch_df": 9108.56,
+      "cohens_d": 0.123194,
+      "statistically_significant": true,
+      "alpha": 0.05,
+      "conclusion": "REJECT H0 \u2014 Statistically significant difference in mean revenue."
+    }
+  },
+  "plots_generated": [
+    "output/plots/conversion_rate_comparison.png",
+    "output/plots/revenue_distribution.png",
+    "output/plots/power_analysis.png",
+    "output/plots/sample_size_curve.png",
+    "output/plots/summary_dashboard.png"
+  ]
+}
